@@ -1,0 +1,13 @@
+@startuml
+!theme amiga from ../../theme
+
+participant Сайт as cms
+participant Литера as l5
+
+cms --> l5 : настройка параметров
+activate l5
+
+l5 --> cms : настройки применены
+deactivate l5
+
+@enduml

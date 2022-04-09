@@ -53,7 +53,7 @@ activate l5
 l5 --> l5ui : результаты проверки
 deactivate l5ui
 
-group Когда включена настройка ""getStats""
+group Когда заполнена настройка ""onInitialStats""
     l5 --> cms : POST on-initial-stats
 end group
 deactivate l5

@@ -1,0 +1,40 @@
+@startuml
+!theme amiga from ../../theme
+
+actor Пользователь as user
+
+box "Браузер"
+        participant Сайт as cmsui
+        participant "Окно редактора Литеры" as l5ui
+end box
+
+participant "Сервер Сайта" as cms
+participant "Сервер Литера" as l5
+
+user --> cmsui : работает с текстом
+activate user
+activate cmsui
+
+user --> cmsui : нажимает кнопку "Проверить"
+deactivate user
+
+    cmsui --> cms : начать проверку
+    activate cms
+
+cms --> l5 : POST check
+activate l5
+
+l5 --> cms : iframe-link
+deactivate l5
+
+cms --> cmsui : iframe-link
+deactivate cms
+
+cmsui --> l5ui : создать окно (iframe)\nдля редактора Литеры
+deactivate cmsui
+activate l5ui
+
+l5ui --> l5 : GET iframe-link
+deactivate l5ui
+
+@enduml

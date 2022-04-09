@@ -1,0 +1,128 @@
+@startuml
+!theme amiga from ../../theme
+
+actor Пользователь as user
+
+box "Браузер"
+        participant Сайт as cmsui
+        participant "Окно редактора Литеры" as l5ui
+end box
+
+participant "Сервер Сайта" as cms
+participant "Сервер Литера" as l5
+
+user --> cmsui : работает с текстом
+activate user
+activate cmsui
+
+user --> cmsui : нажимает кнопку "Проверить"
+deactivate user
+
+    cmsui --> cms : начать проверку
+    activate cms
+
+cms --> l5 : POST check
+activate l5
+
+l5 --> cms : iframe-link
+deactivate l5
+
+cms --> cmsui : iframe-link
+deactivate cms
+
+cmsui --> l5ui : создать окно (iframe)\nдля редактора Литеры
+deactivate cmsui
+activate l5ui
+activate l5
+
+l5ui --> l5 : GET iframe-link
+activate l5ui
+activate l5
+
+l5 --> l5ui : программный код редактора Литеры
+deactivate l5
+deactivate l5ui
+
+l5ui --> user : редактор Литеры
+activate user
+
+l5ui --> l5 : проверить текст первично
+activate l5ui
+activate l5
+
+l5 --> l5ui : результаты проверки
+deactivate l5ui
+
+group Когда включена настройка ""getStats""
+    l5 --> cms : POST on-initial-stats
+end group
+deactivate l5
+
+user --> l5ui : работает с текстом
+
+l5ui --> l5 : сохранить изменения текста
+
+user --> l5ui : нажимает кнопку "Проверить текст"
+activate l5ui
+l5ui --> l5 : проверить текст повторно или в другой вкладке
+activate l5
+
+l5 --> l5ui : результаты проверки
+deactivate l5
+deactivate l5ui
+
+user --> l5ui : вносит исправления
+
+user --> l5ui : нажимает кнопку "Вернуться в CMS"
+deactivate user
+activate l5ui
+
+l5ui --> l5 : сохранить изменения на Сайт
+activate l5
+
+l5 --> cms : POST on-save-corrected
+activate cms
+
+cms --> cms : сохранить изменения текста
+
+cms --> cms : сформировать ссылку\nдля возврата на сайт
+
+cms --> l5 : return-to-cms-link
+deactivate cms
+
+l5 --> l5ui : перенаправление на return-to-cms-link
+deactivate l5
+deactivate l5ui
+
+l5ui --> cms : GET return-to-cms-link
+deactivate l5
+activate cms
+activate l5ui
+
+cms --> l5ui : код return-to-cms
+l5ui --> cmsui : передать управление
+deactivate l5ui
+activate cmsui
+
+
+cmsui --> l5ui : закрыть окно\nредактора Литеры
+deactivate l5ui
+
+cmsui --> cms : загрузить изменения текста
+activate cmsui
+activate cms
+
+cms --> cmsui : изменённая версия текста
+deactivate cms
+
+cmsui --> user : исправленная версия текста
+activate user
+deactivate cmsui
+
+user --> cmsui : работает с текстом
+
+deactivate user
+deactivate cms
+deactivate cmsui
+
+@enduml

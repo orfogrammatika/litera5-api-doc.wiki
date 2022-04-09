@@ -12,9 +12,15 @@
 !$ORANGE = "#FDA325"
 !$RED    = "#DB252B"
 !$WHITE  = "#FFFFFF"
+!$DARKBLUE = "#0B3E72"
+!$LIGHTBLUE = "#366CA4"
+!$LIGHTERBLUE = "#8A9DB0"
 
 !$BGCOLOR = $BLUE
 !$FGCOLOR = $WHITE
+
+!$BBGCOLOR = $DARKBLUE
+!$BFGCOLOR = $LIGHTERBLUE
 
 !ifndef $FONT_NAME
   !$FONT_NAME = "Verdana"
@@ -68,6 +74,11 @@
   document {
     Margin 50
   }
+  box {
+    LineColor $BFGCOLOR
+    BackgroundColor $BBGCOLOR
+  }
+}
 </style>
 
 skinparam ArrowLollipopColor $FGCOLOR

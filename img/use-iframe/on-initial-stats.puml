@@ -9,7 +9,7 @@ box "Браузер"
 end box
 
 participant "Сервер Сайта" as cms
-participant "Сервер Литера" as l5
+participant "Сервер Литеры" as l5
 
 user --> cmsui : работает с текстом
 activate user

@@ -1,0 +1,38 @@
+@startuml
+!theme amiga from ../../theme
+
+participant "Сервер Сайта" as cms
+participant "Сервер Литеры" as l5
+
+group Пока проверка не завершена
+
+  cms --> l5 : POST check-ogxt-results
+  activate l5
+  activate cms
+
+  alt проверка не завершена
+
+    l5 --> cms : состояние проверки ""state"", ""progress"", ""message""
+
+    cms --> cms : отобразить прогресс
+
+  else во время проверки произошла ошибка
+
+    l5 --> cms : текст ошибки ""message""
+
+    cms --> cms : показать текст ошибки
+
+  else проверка завершена
+
+    l5 --> cms : результаты проверки ""annotations"", ""stats""
+
+    cms --> cms : воспользоваться результатами проверки
+
+  end
+
+  deactivate l5
+  deactivate cms
+
+end group
+
+@enduml

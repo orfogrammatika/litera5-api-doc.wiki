@@ -1,0 +1,89 @@
+@startuml
+!theme amiga from ../../theme
+
+box Сервер Сайта
+  participant Сайт as cms
+  participant "ogxt-utils" as ou
+end box
+participant "Сервер Литеры" as l5
+
+cms --> cms : Проверка текста
+activate cms
+
+cms --> ou : html2ogxt(html)
+activate cms
+activate ou
+ou --> cms : ogxt
+deactivate ou
+deactivate cms
+
+activate l5
+
+cms --> l5 : POST check-ogxt
+activate l5
+activate cms
+
+l5 --> cms : идентификатор документа и проверки ""document"", ""check""
+deactivate l5
+deactivate cms
+
+group Пока проверка не завершена
+
+  cms --> l5 : POST check-ogxt-results
+  activate l5
+  activate cms
+
+  alt проверка не завершена
+
+    l5 --> cms : состояние проверки ""state"", ""progress"", ""message""
+
+    cms --> cms : отобразить прогресс
+
+  else во время проверки произошла ошибка
+
+    l5 --> cms : текст ошибки ""message""
+
+    cms --> cms : показать текст ошибки
+
+  else проверка завершена
+
+    l5 --> cms : результаты проверки ""annotations"", ""stats""
+
+    cms --> cms : воспользоваться результатами проверки
+
+  end
+
+  deactivate l5
+  deactivate cms
+
+end group
+deactivate l5
+
+deactivate cms
+
+cms --> cms : Обработка результатов
+activate cms
+
+cms --> cms : Проставить аннотации в тексте html
+activate cms
+
+cms --> ou : annotate(html, annotations)
+activate ou
+
+ou --> cms : html с проставленными аннотациями
+deactivate ou
+deactivate cms
+
+cms --> cms : Удалить аннотации из текста html\nс проставленными в нём аннотациями
+activate cms
+
+cms --> ou : cleanupAnnotations(html с проставленными аннотациями)
+activate ou
+
+ou --> cms : html без аннотаций
+deactivate ou
+deactivate cms
+
+deactivate cms
+        
+@enduml

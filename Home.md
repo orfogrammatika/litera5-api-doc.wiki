@@ -78,10 +78,10 @@ API Литеры позволяет решать следующие задачи
 
 Эти методы нужно будет реализовать в **сайте партнёра** и предоставить к ним доступ **сервера Литеры**, чтобы **сервер Литеры** мог оповещать **сайт партнёра** об изменениях в состоянии работы с текстом.
 
-* [POST on-save-corrected](api-cms-on-save-corrected)
-* [POST on-iframe-failure](api-cms-on-iframe-failure)
-* [GET return-to-cms](api-cms-on-return-to-cms)
-* [POST on-initial-stats](api-cms-on-initial-stats)
+* [POST on-save-corrected](api-cms-on-save-corrected) - сохранение результатов работы над текстом на Сайт партнёра
+* [POST on-iframe-failure](api-cms-on-iframe-failure) - обработка ошибок в редакторе Литеры
+* [GET return-to-cms](api-cms-on-return-to-cms) - возвращение пользователя из редактора Литеры на Сайт партнёра
+* [POST on-initial-stats](api-cms-on-initial-stats) - получение статистического отчёта после первичной проверки
 
 ### Модели результатов проверки ###
 

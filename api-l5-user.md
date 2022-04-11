@@ -12,7 +12,7 @@ POST setup
 ------
 
 ```typescript
-{
+interface UserRequest {
     /**
      * Текущее время в формате unix timestamp (количество секунд с 1970 года)
      * 
@@ -214,7 +214,7 @@ POST setup
 -----
 
 ```typescript
-{
+interface UserResponse {
     /**
      * Текущее время в формате unix timestamp (количество секунд с 1970 года)
      * 

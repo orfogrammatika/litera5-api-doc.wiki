@@ -3,6 +3,7 @@ POST setup
 
 * **Метод**: `POST` 
 * **URL**: https://litera5.ru/api/pub/setup/
+* **Content-type**: `application/json`
 
 Метод для настройки параметров работы с API. На странице [Настройка](use-setup) есть менее формальное описание, с примерами использования и более подробным функциональным описанием параметров.
 
@@ -17,7 +18,7 @@ interface SetupRequest {
      * @пример: "1410103972"
      * @обязательный: да
      */
-    time: string,
+    time: string;
     
     /**
      * Идентификатор Партнёра, указанный при регистрации в Литере.
@@ -25,7 +26,7 @@ interface SetupRequest {
      * @пример: "my-company"
      * @обязательный: да
      */
-    company: string,
+    company: string;
     
     /**
      * URL в CMS Партнёра , на который будет отправлен запрос по окончании 
@@ -36,7 +37,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/save_corrected.php"
      * @обязательный: нет
      */
-    onSaveCorrected: string,
+    onSaveCorrected: string;
     
     /**
      * URL в CMS Партнёра, на который будет отправлен запрос в случае 
@@ -47,7 +48,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/iframe_failure.php"
      * @обязательный: нет
      */
-    onIFrameFailure: string,
+    onIFrameFailure: string;
     
     /**
      * URL в CMS Партнёра, на который будет отправлен запрос со статистикой 
@@ -58,7 +59,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/initial_stats.php"
      * @обязательный: нет
      */
-    onInitialStats: string,
+    onInitialStats: string;
     
     /**
      * URL картинки размером 32х32, которая будет размещена на кнопке "Сохранить 
@@ -67,7 +68,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/logo.png"
      * @обязательный: нет
      */
-    returnIcon: boolean,
+    returnIcon: boolean;
     
     /**
      * Подпись для кнопки "Сохранить правки и вернуться в CMS".
@@ -75,7 +76,7 @@ interface SetupRequest {
      * @пример: "Записать и вернуться в CMS"
      * @обязательный: нет
      */
-    returnCaption: string,
+    returnCaption: string;
     
     /**
      * URL картинки размером 32х32, которая будет размещена на кнопке "Отменить 
@@ -84,7 +85,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/cancel-logo.png"
      * @обязательный: нет
      */
-    cancelIcon: string,
+    cancelIcon: string;
     
     /**
      * Подпись для кнопки "Отменить правки и вернуться в CMS".
@@ -92,7 +93,7 @@ interface SetupRequest {
      * @пример: "Отменить и вернуться в CMS"
      * @обязательный: нет
      */
-    cancelCaption: string,
+    cancelCaption: string;
     
     /**
      * Тип логический (boolean), true или false, по умолчанию настройка включена. 
@@ -103,7 +104,7 @@ interface SetupRequest {
      * @обязательный: нет
      * @умолчание: true
      */
-    allowResizeImages: boolean,
+    allowResizeImages: boolean;
     
     /**
      * Тип логический (boolean), true или false, по умолчанию выключена. Если 
@@ -116,7 +117,7 @@ interface SetupRequest {
      * @обязательный: нет
      * @умолчание: false
      */
-    showCancelButton: boolean,
+    showCancelButton: boolean;
     
     /**
      * Полный путь до файла стилей для редактора. (исходники SCSS тем стилей, 
@@ -126,7 +127,7 @@ interface SetupRequest {
      * @пример: "http://cms.my-company.ru/editor.css"
      * @обязательный: нет
      */
-    editorCss: string,
+    editorCss: string;
     
     /**
      * Тип логический (boolean), true или false, по умолчанию настройка выключена. 
@@ -137,7 +138,7 @@ interface SetupRequest {
      * @обязательный: нет
      * @умолчание: false
      */
-    getStats: boolean,
+    getStats: boolean;
     
     /**
      * Тип логический (boolean), true или false, по умолчанию выключена. Если 
@@ -147,7 +148,7 @@ interface SetupRequest {
      * @обязательный: нет
      * @умолчание: false
      */
-    hideEditorToolbar: boolean,
+    hideEditorToolbar: boolean;
     
     /**
      * Электронная подпись запроса, формируется по алгоритму `md5(time + company + 
@@ -159,7 +160,7 @@ interface SetupRequest {
      * @пример: "5eb63bbbe01eeed093cb22bb8f5acdc3"
      * @обязательный: да
      */
-    signature: string
+    signature: string;
 }
 ```
 
@@ -174,7 +175,7 @@ interface SetupResponse {
      * @пример: "1410103972"
      * @обязательный: да
      */
-    time: string,
+    time: string;
     
     /**
      * Электронная подпись запроса, формируется по алгоритму `md5(time + API_SECRET_KEY)`.
@@ -182,6 +183,6 @@ interface SetupResponse {
      * @пример: "5eb63bbbe01eeed093cb22bb8f5acdc3"
      * @обязательный: да
      */
-    signature: string
+    signature: string;
 }
 ```

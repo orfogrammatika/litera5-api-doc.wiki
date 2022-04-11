@@ -3,6 +3,7 @@ POST setup
 
 * **Метод**: `POST` 
 * **URL**: https://litera5.ru/api/pub/user/
+* **Content-type**: `application/json`
 
 Метод для настройки параметров пользователя Литеры. На странице [Настройка](use-setup) есть менее формальное описание, с примерами использования и более подробным функциональным описанием параметров.
 
@@ -19,7 +20,7 @@ interface UserRequest {
      * @пример: "1410103972"
      * @обязательный: да
      */
-    time: string,
+    time: string;
     
     /**
      * Идентификатор Партнёра, указанный при регистрации в Литере.
@@ -27,7 +28,7 @@ interface UserRequest {
      * @пример: "my-company"
      * @обязательный: да
      */
-    company: string,
+    company: string;
     
     /**
      * Идентификатор пользователя в Литере. Логин пользователя Литеры формируется 
@@ -38,7 +39,7 @@ interface UserRequest {
      * @пример: "user"
      * @обязательный: да 
      */
-    login: string,
+    login: string;
     
     /**
      * Имя которое будет выводиться в кабинете пользователя и в отчётах. 
@@ -47,7 +48,7 @@ interface UserRequest {
      * @пример: "Василий Иванович"
      * @обязательный: нет
      */
-    name: string,
+    name: string;
     
     /**
      * Пароль для нового пользователя, или при необходимости его сменить. 
@@ -57,7 +58,7 @@ interface UserRequest {
      * @пример: "sdflkjwerlkj"
      * @обязательный: нет
      */
-    password: string,
+    password: string;
     
     /**
      * Список разрешений для пользователя. Для вычисления signature все значения 
@@ -94,7 +95,7 @@ interface UserRequest {
      * @обязательный: нет
      * @умолчание: ["USE_DICTIONARY"]
      */
-    permissions: string[],
+    permissions: string[];
     
     /**
      * Список типов аннотаций правописания, которые нужно показывать пользователю 
@@ -115,7 +116,7 @@ interface UserRequest {
      * @пример: ["mkSpelling", "mkGrammar"]
      * @обязательный: нет
      */
-    orthoKinds: string[],
+    orthoKinds: string[];
     
     /**
      * Список типов аннотаций алгоритма «Цицерон», которые нужно показывать пользователю 
@@ -133,7 +134,7 @@ interface UserRequest {
      * @пример: ["mkSynonym"]
      * @обязательный: нет
      */
-    cicieroKinds: string[],
+    cicieroKinds: string[];
     
     /**
      * Список типов аннотаций вкладки «Качество», которые нужно показывать пользователю 
@@ -146,7 +147,7 @@ interface UserRequest {
      * @пример: ["mkWater"]
      * @обязательный: нет
      */
-    qualityKinds: string[],
+    qualityKinds: string[];
     
     /**
      * Максимальное количество проверок грамотности (не может быть 0, минимальное 
@@ -158,7 +159,7 @@ interface UserRequest {
      * @обязательный: нет
      * @умолчание: -1
      */
-    checksOrtho: number,
+    checksOrtho: number;
     
     /**
      * Максимальное количество проверок красоты. -1 означает, что можно делать 
@@ -169,7 +170,7 @@ interface UserRequest {
      * @обязательный: нет 
      * @умолчание: -1
      */
-    checksCicero: number,
+    checksCicero: number;
     
     /**
      * Максимальное количество проверок качества. -1 означает, что можно делать 
@@ -180,7 +181,7 @@ interface UserRequest {
      * @обязательный: нет
      * @умолчание: -1
      */
-    checksQuality: number,
+    checksQuality: number;
     
     /**
      * Максимальное количество проверок суммарно для всех вкладок. -1 означает, 
@@ -195,7 +196,7 @@ interface UserRequest {
      * @обязательный: 
      * @умолчание: -1
      */
-    checksTotal: number,
+    checksTotal: number;
     
     /**
      * Электронная подпись запроса, формируется по алгоритму `md5(time + company
@@ -206,7 +207,7 @@ interface UserRequest {
      * @пример: "5eb63bbbe01eeed093cb22bb8f5acdc3"
      * @обязательный: да
      */
-    signature: string
+    signature: string;
 }
 ```
 
@@ -221,7 +222,7 @@ interface UserResponse {
      * @пример: "1410103972"
      * @обязательный: да
      */
-    time: string,
+    time: string;
     
     /**
      * Сгенерированный пароль для нового пользователя, если он был создан в 
@@ -230,14 +231,15 @@ interface UserResponse {
      * @пример: "lthgfhjkm"
      * @обязательный: нет 
      */
-    password: string,
+    password: string;
     
     /**
-     * Электронная подпись запроса, формируется по алгоритму `md5(time + API_SECRET_KEY)`.
+     * Электронная подпись запроса, формируется по алгоритму `md5(time +
+     * password + API_SECRET_KEY)`.
      * 
      * @пример: "5eb63bbbe01eeed093cb22bb8f5acdc3"
      * @обязательный: да
      */
-    signature: string
+    signature: string;
 }
 ```

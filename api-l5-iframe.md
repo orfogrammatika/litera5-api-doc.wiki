@@ -1,5 +1,5 @@
-POST check
-==========
+POST iframe
+===========
 
 * **Метод**: `GET` 
 * **URL**: https://litera5.ru/api/pub/iframe/${one-off-link}/

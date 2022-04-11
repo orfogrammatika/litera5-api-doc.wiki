@@ -10,7 +10,7 @@ POST setup
 ------
 
 ```typescript
-{
+interface SetupRequest {
     /**
      * Текущее время в формате unix timestamp (количество секунд с 1970 года)
      * 
@@ -101,6 +101,7 @@ POST setup
      * 
      * @пример: true
      * @обязательный: нет
+     * @умолчание: true
      */
     allowResizeImages: boolean,
     
@@ -113,6 +114,7 @@ POST setup
      * 
      * @пример: false
      * @обязательный: нет
+     * @умолчание: false
      */
     showCancelButton: boolean,
     
@@ -133,6 +135,7 @@ POST setup
      * 
      * @пример: false
      * @обязательный: нет
+     * @умолчание: false
      */
     getStats: boolean,
     
@@ -142,6 +145,7 @@ POST setup
      * 
      * @пример: false
      * @обязательный: нет
+     * @умолчание: false
      */
     hideEditorToolbar: boolean,
     
@@ -163,7 +167,7 @@ POST setup
 -----
 
 ```typescript
-{
+interface SetupResponse {
     /**
      * Текущее время в формате unix timestamp (количество секунд с 1970 года)
      * 
@@ -171,6 +175,7 @@ POST setup
      * @обязательный: да
      */
     time: string,
+    
     /**
      * Электронная подпись запроса, формируется по алгоритму `md5(time + API_SECRET_KEY)`.
      * 

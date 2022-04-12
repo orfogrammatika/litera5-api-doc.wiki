@@ -1,0 +1,83 @@
+@startuml
+!theme amiga from ../../theme
+
+actor Пользователь as user
+
+box Главное окно браузера
+  participant "Страница Сайта" as cmsui
+end box
+
+box iframe в главном окне
+  participant "Редактор Литеры" as l5ui
+  participant "Страница перехода" as ret
+end box
+
+participant "Сервер Сайта" as cms
+participant "Сервер Литеры" as l5
+
+user --> cmsui : нажимает кнопку "Проверить"
+activate cmsui
+
+cmsui --> cms : проверить текст
+activate cms
+
+cms --> l5 : POST check
+activate l5
+
+l5 -> cms : ""url""
+deactivate l5
+
+cms --> cmsui : ""url""
+deactivate cms
+
+cmsui --> cmsui : спрятать редактор на сайте
+
+cmsui --> cmsui : начать слушать событие CLOSE_LITERA
+
+cmsui --> l5ui : var litera = appendIframe(url)
+deactivate cmsui
+activate l5ui
+
+l5ui --> l5 : GET iframe(url)
+activate l5
+
+l5 --> l5ui : редактор Литеры
+deactivate l5
+
+l5ui --> user : редактор Литеры
+deactivate l5ui
+
+user --> l5ui : нажимает кнопку "Вернуться в CMS"
+activate l5ui
+
+l5ui --> l5 : вернуться в CMS
+activate l5
+
+l5 --> cms : POST on-save-corrected
+activate cms
+cms --> l5 : ""url""
+deactivate cms
+
+l5 --> l5ui : 302 redirect ""url""
+deactivate l5
+
+l5ui --> ret
+deactivate l5ui
+activate ret
+
+ret --> cms : GET return-to-cms(url)
+activate cms
+
+cms --> ret : скрипт возврата
+deactivate cms
+
+ret --> cmsui : отправить событие CLOSE_LITERA
+deactivate ret
+activate cmsui
+
+cmsui --> cmsui : litera.remove()
+
+cmsui --> user : исправленный текст
+deactivate cmsui
+
+@enduml

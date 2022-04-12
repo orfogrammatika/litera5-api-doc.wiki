@@ -1,0 +1,69 @@
+@startuml
+!theme amiga from ../../theme
+
+actor Пользователь as user
+
+box Главное окно браузера
+  participant "Страница Сайта" as cmsui
+  participant "Редактор Литеры" as l5ui
+end box
+
+participant "Сервер Сайта" as cms
+participant "Сервер Литеры" as l5
+
+user --> cmsui : нажимает кнопку "Проверить"
+activate cmsui
+
+cmsui --> cms : проверить текст
+activate cms
+
+cms --> l5 : POST check
+activate l5
+
+l5 -> cms : ""url""
+deactivate l5
+
+cms --> cmsui : 302 redirect ""url""
+deactivate cms
+
+cmsui --> l5ui
+deactivate cmsui
+activate l5ui
+
+l5ui --> l5 : GET iframe(url)
+activate l5
+
+l5 --> l5ui : редактор Литеры
+deactivate l5
+
+l5ui --> user : редактор Литеры
+deactivate l5ui
+
+user --> l5ui : нажимает кнопку "Вернуться в CMS"
+activate l5ui
+
+l5ui --> l5 : вернуться в CMS
+activate l5
+
+l5 --> cms : POST on-save-corrected
+activate cms
+cms --> l5 : ""url""
+deactivate cms
+
+l5 --> l5ui : 302 redirect ""url""
+deactivate l5
+
+l5ui --> cmsui
+deactivate l5ui
+activate cmsui
+
+cmsui --> cms : GET return-to-cms(url)
+activate cms
+
+cms --> cmsui : страница сайта с исправленным текстом
+deactivate cms
+
+cmsui --> user : исправленный текст
+deactivate cmsui
+
+@enduml
